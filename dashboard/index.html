@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token Radar 7 — evidence-first launch radar</title>
+<link rel="stylesheet" href="app.css"></head><body>
+<header><div><h1>TOKEN RADAR <span>7</span></h1>
+<p>pre-token protocols ranked by what their launch would be worth — and what to do about each one</p></div>
+<div class="snap" id="snap"></div></header>
+<section class="formula" id="formula"></section>
+<section class="kpis" id="kpis"></section>
+<section class="grid3">
+ <div class="card" id="accounting"></div>
+ <div class="card never" id="never"></div>
+ <div class="card" id="terms"></div>
+</section>
+<section class="integrity" id="integrity"></section>
+<section class="neverfarm" id="neverfarm"></section>
+<section class="controls">
+ <button data-f="all" class="on">All</button><button data-f="FARM">Farm now</button>
+ <button data-f="MARGINAL">Marginal</button><button data-f="SKIP">Skip</button>
+ <input id="q" placeholder="search protocol / category / chain">
+ <select id="cat"><option value="">all categories</option></select>
+ <label><input type="checkbox" id="watch"> watchlist only</label>
+ <select id="sort"><option value="rank">sort: implied</option><option value="odds">launch odds</option>
+ <option value="tvl">TVL</option><option value="perhour">net $/h</option></select>
+ <button id="csv">CSV</button><span id="count"></span>
+</section>
+<main><div class="boardwrap"><table><thead><tr>
+<th>#</th><th>Protocol</th><th>Rank range</th><th>TVL</th><th>7d</th><th>Age</th>
+<th>Launch odds</th><th>If launches</th><th>Implied P25–P75</th><th>Verdict</th>
+</tr></thead><tbody id="tbody"></tbody></table></div>
+<aside id="dossier"></aside></main>
+<section class="card live" id="live"></section>
+<footer id="foot"></footer>
+<script src="data.js"></script><script src="app.js"></script></body></html>
