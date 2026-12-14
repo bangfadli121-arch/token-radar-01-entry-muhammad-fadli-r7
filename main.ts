@@ -115,7 +115,7 @@ let auc = 0, brier = 0;
 
 // ---- board: watchlist 40 + early clean pre-token below floor, top EV to 198 ----
 const evOf = (p: P) => valueIf(p.tvl_usd) * oddsOf(p);
-const early = cleanAll.filter(p => !hasToken(p) && !watchSet.has(p.slug) && p.tvl_usd < snap.floor_usd)
+const early = protocols.filter(p => !hasToken(p) && !watchSet.has(p.slug) && p.tvl_usd < snap.floor_usd)
   .sort((a, b) => evOf(b) - evOf(a));
 const boardP = [...protocols.filter(p => watchSet.has(p.slug)), ...early].slice(0, 198)
   .sort((a, b) => evOf(b) - evOf(a) || a.slug.localeCompare(b.slug));
