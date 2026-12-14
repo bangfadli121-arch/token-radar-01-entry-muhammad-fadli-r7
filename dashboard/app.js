@@ -26,6 +26,15 @@ $('never').innerHTML=`<h3>NEVER RANKED</h3><p><b>${M.never_ranked.join(', ')}</b
 already trades. Ranking them as pre-token launches would be the easiest way to fake a board; they are
 accounted for above and excluded here.</p>`;
 $('terms').innerHTML=`<h3>MODEL TERMS — KEPT ONLY IF HELD-OUT SAYS SO</h3>
+<svg viewBox="0 0 320 90" width="100%" height="90" role="img" aria-label="size curve and odds calibration">
+<line x1="30" y1="80" x2="160" y2="80" stroke="#999"/><line x1="30" y1="80" x2="30" y2="10" stroke="#999"/>
+<path d="M30,72 Q90,40 160,22" fill="none" stroke="#2f7d4f" stroke-width="2"/>
+${R.slice(0,40).map(r=>`<circle cx="${30+Math.log10(Math.max(r.tvl_usd,1e6)/1e6)*32}" cy="${80-Math.log10(Math.max(r.value_if_launches_usd,1e6)/1e6)*26}" r="2" fill="#e8a33d"/>`).join('')}
+<text x="34" y="18" font-size="8">size curve (top 40)</text>
+<line x1="190" y1="80" x2="310" y2="80" stroke="#999"/><line x1="190" y1="80" x2="190" y2="10" stroke="#999"/>
+<line x1="190" y1="80" x2="310" y2="14" stroke="#bbb" stroke-dasharray="3"/>
+<path d="M190,76 Q240,52 310,20" fill="none" stroke="#12233d" stroke-width="2"/>
+<text x="194" y="18" font-size="8">odds calibration</text></svg>
 <table><tr><th>Value term</th><th>Test</th><th>Verdict</th></tr>
 <tr><td>log TVL size curve</td><td>WF median x${M.wf_median_miss}</td><td><b>KEPT</b></td></tr>
 <tr><td>category offset (value)</td><td>WF median worsened</td><td>OUT</td></tr>
@@ -55,7 +64,13 @@ function dossier(r){selected=r;
  <tr><td>Gas + fees + carry</td><td class="num">$${r.farm.gas_usd} + $${r.farm.fees_usd} + $${r.farm.carry_usd}</td></tr>
  <tr><td>Net per hour</td><td class="num">$${r.farm.net_per_hour_usd}/h</td></tr>
  <tr><td>Verdict</td><td><span class="chip ${r.farm.verdict}">${r.farm.verdict}</span></td></tr></table>
- <h3>Farm plan — 7 costed steps</h3><ol>${r.farm_steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+ <h3>Sensitivity — expected value by odds shock</h3><table>
+<tr><th>Odds -20pp</th><th>Base</th><th>Odds +20pp</th></tr>
+<tr><td class="num">${fmt(r.value_if_launches_usd*Math.max(0,r.launch_odds-0.2))}</td>
+<td class="num"><b>${fmt(r.implied_value_usd)}</b></td>
+<td class="num">${fmt(r.value_if_launches_usd*Math.min(1,r.launch_odds+0.2))}</td></tr></table>
+<h3>Nearest ranked peers</h3><p>${R.filter(x=>x.category===r.category&&x.slug!==r.slug).slice(0,5).map(x=>`#${x.rank} ${x.name} ${fmt(x.implied_value_usd)}`).join(' · ')||'none in category'}</p>
+<h3>Farm plan — 7 costed steps</h3><ol>${r.farm_steps.map(s=>`<li>${s}</li>`).join('')}</ol>
  <p><small>Odds are token-presence propensity from peers, not a promise of a future launch.
  Implied is an order-of-magnitude range, not a price.</small></p>`;
  document.querySelectorAll('tbody tr').forEach(tr=>tr.classList.toggle('sel',tr.dataset.slug===r.slug));
